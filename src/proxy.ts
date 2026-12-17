@@ -9,9 +9,9 @@ export function proxy(request: NextRequest) {
     // The Next.js development overlay injects styles without nonces.
     // Keep this exception out of production responses.
     `style-src 'self' ${development ? "'unsafe-inline'" : `'nonce-${nonce}'`}`,
-    "img-src 'self' data: blob:",
+    "img-src 'self' data: blob: https://*.omnisnippet1.com https://*.omnisend.com",
     "font-src 'self'",
-    `connect-src 'self'${development ? " ws: wss:" : ""}`,
+    `connect-src 'self' https://*.omnisnippet1.com https://*.omnisend.com${development ? " ws: wss:" : ""}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

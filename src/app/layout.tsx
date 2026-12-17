@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import { connection } from "next/server";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -33,6 +34,7 @@ export default async function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   // A fresh render allows Next.js to apply the per-request CSP nonce to its scripts.
   await connection();
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <html lang="en">
       <body>
@@ -42,6 +44,12 @@ export default async function RootLayout({
         <Header />
         {children}
         <Footer />
+        <script
+          nonce={nonce}
+          dangerouslySetInnerHTML={{
+            __html: `window.omnisend=window.omnisend||[];omnisend.push(["brandID","6b23af9cb034634a80bed48b"]);omnisend.push(["track","$pageViewed"]);!function(){var e=document.createElement("script");e.type="text/javascript",e.async=!0,e.src="https://omnisnippet1.com/inshop/launcher-v2.js";var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t)}();`,
+          }}
+        />
       </body>
     </html>
   );
